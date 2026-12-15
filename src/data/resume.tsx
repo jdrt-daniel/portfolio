@@ -5,6 +5,23 @@ import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
 import { Postgresql } from "@/components/ui/svgs/postgresql";
 import { Docker } from "@/components/ui/svgs/docker";
+import { Nestjs } from "@/components/ui/svgs/Nestjs";
+import { Vue } from "@/components/ui/svgs/Vue";
+import { Astro } from "@/components/ui/svgs/Astro";
+import { Laravel } from "@/components/ui/svgs/Laravel";
+import { Spring } from "@/components/ui/svgs/Spring";
+import { Loopback } from "@/components/ui/svgs/Loopback";
+import { Mysql } from "@/components/ui/svgs/Mysql";
+import { Mongodb } from "@/components/ui/svgs/Mongodb";
+import { SqlServer } from "@/components/ui/svgs/SqlServer";
+import { Rabbitmq } from "@/components/ui/svgs/Rabbitmq";
+import { Quasar } from "@/components/ui/svgs/Quasar";
+import { Git } from "@/components/ui/svgs/Git";
+import { Kafka } from "@/components/ui/svgs/Kafka";
+import { Graphql } from "@/components/ui/svgs/Graphql";
+import { Redis } from "@/components/ui/svgs/Redis";
+import { Prisma } from "@/components/ui/svgs/Prisma";
+import { UxUi } from "@/components/ui/svgs/UxUi";
 
 export type Locale = "es" | "en";
 
@@ -72,21 +89,27 @@ export const DATA = {
   skills: [
     { name: "Next.js", icon: NextjsIconDark },
     { name: "React", icon: ReactLight },
-    { name: "NestJS", icon: undefined },
-    { name: "Vue.js", icon: undefined },
-    { name: "Astro", icon: undefined },
-    { name: "Laravel", icon: undefined },
-    { name: "Spring Framework", icon: undefined },
-    { name: "LoopBack 4", icon: undefined },
+    { name: "NestJS", icon: Nestjs },
+    { name: "GraphQL", icon: Graphql },
+    { name: "Vue.js", icon: Vue },
+    { name: "Astro", icon: Astro },
+    { name: "TypeScript", icon: Icons.typescript },
+    { name: "Laravel", icon: Laravel },
+    { name: "Spring Framework", icon: Spring },
+    { name: "LoopBack 4", icon: Loopback },
     { name: "PostgreSQL", icon: Postgresql },
-    { name: "MySQL", icon: undefined },
-    { name: "MongoDB", icon: undefined },
-    { name: "SQL Server", icon: undefined },
+    { name: "MySQL", icon: Mysql },
+    { name: "MongoDB", icon: Mongodb },
+    { name: "SQL Server", icon: SqlServer },
+    { name: "Redis", icon: Redis },
+    { name: "Prisma", icon: Prisma },
     { name: "Docker", icon: Docker },
-    { name: "RabbitMQ", icon: undefined },
+    { name: "RabbitMQ", icon: Rabbitmq },
+    { name: "Kafka", icon: Kafka },
     { name: "Tailwind CSS", icon: Icons.tailwindcss },
-    { name: "Quasar Framework", icon: undefined },
-    { name: "Git", icon: undefined },
+    { name: "Quasar Framework", icon: Quasar },
+    { name: "Git", icon: Git },
+    { name: "UX/UI", icon: UxUi },
   ],
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
@@ -206,7 +229,7 @@ export const CONTENT: Record<Locale, LocalizedContent> = {
         school: "Universidad Autónoma Juan Misael Saracho",
         href: "https://www.uajms.edu.bo/",
         degree: "Ingeniería Informática — Ciencias y Tecnología",
-        logoUrl: "",
+        logoUrl: "https://www.uajms.edu.bo/wp-content/uploads/2022/05/logowebl-1.png",
         start: "Ene 2012",
         end: "Nov 2019",
       },
