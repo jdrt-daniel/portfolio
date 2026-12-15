@@ -1,47 +1,91 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Portafolio personal
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+Portafolio y blog personal bilingüe (ES/EN), construido con Next.js, React, TypeScript, Tailwind CSS y shadcn/ui. Desplegado en Vercel.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+## Stack
 
-# Features
+- [Next.js 16](https://nextjs.org/) (App Router)
+- [React 19](https://react.dev/) + TypeScript
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) y [Magic UI](https://magicui.design/)
+- [Motion](https://motion.dev/)
+- [Content Collections](https://www.content-collections.dev/) + MDX para el blog
+- [pnpm](https://pnpm.io/) como gestor de paquetes
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+## Features
 
-# Getting Started Locally
+- Contenido editable desde un único archivo de configuración: [`src/data/resume.tsx`](./src/data/resume.tsx)
+- Soporte de idioma español/inglés
+- Tema claro/oscuro
+- Blog con MDX, resaltado de código y paginación
+- Diseño responsive
+- Cabeceras de seguridad configuradas en `next.config.mjs`
 
-1. Clone this repository to your local machine:
+## Desarrollo local
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+Requisitos: Node.js 20.9+ y pnpm.
 
-2. Move to the cloned directory
-
-   ```bash
-   cd portfolio
-   ```
-
-3. Install dependencies:
+1. Instala dependencias:
 
    ```bash
    pnpm install
    ```
 
-4. Start the local Server:
+2. Inicia el servidor de desarrollo:
 
    ```bash
    pnpm dev
    ```
 
-5. Open the [Config file](./src/data/resume.tsx) and make changes
+3. Abre [http://localhost:3000](http://localhost:3000).
 
-# License
+## Scripts
 
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+| Comando | Descripción |
+| --- | --- |
+| `pnpm dev` | Inicia el servidor de desarrollo |
+| `pnpm build` | Genera el build de producción |
+| `pnpm start` | Inicia el servidor de producción |
+| `pnpm lint` | Ejecuta ESLint |
+| `pnpm lint:fix` | Ejecuta ESLint y corrige errores automáticamente |
+
+## Estructura del proyecto
+
+```text
+content/                 Artículos del blog en MDX
+src/
+  app/                   Rutas y layouts de Next.js (App Router)
+  components/            Componentes de UI y secciones del portafolio
+  data/resume.tsx        Configuración principal del portafolio
+  lib/                   Utilidades
+public/                  Recursos estáticos
+content-collections.ts   Configuración de la colección de posts
+pnpm-workspace.yaml      Configuración de pnpm (allowBuilds)
+```
+
+## Contenido
+
+- **Portafolio:** edita [`src/data/resume.tsx`](./src/data/resume.tsx).
+- **Blog:** agrega archivos `.mdx` dentro de `content/` con el frontmatter requerido (`title`, `publishedAt`, `summary`, `content`).
+
+## Deploy en Vercel
+
+1. Importa el repositorio en [Vercel](https://vercel.com/new).
+2. Vercel detecta pnpm por `pnpm-lock.yaml` y ejecuta `pnpm install` y `pnpm build`.
+3. No requiere variables de entorno.
+
+### Nota sobre `pnpm-workspace.yaml`
+
+La sección `allowBuilds` debe contener valores booleanos (`true`/`false`), no placeholders. Un valor como `set this to true or false` hace fallar `pnpm install` en Vercel con `[BUILD_UTILS_SPAWN_1]`.
+
+Para evitar diferencias entre local y Vercel, puedes fijar la versión de pnpm en `package.json`:
+
+```json
+{
+  "packageManager": "pnpm@<versión>"
+}
+```
+
+## Licencia
+
+Licenciado bajo la [licencia MIT](./LICENSE).
