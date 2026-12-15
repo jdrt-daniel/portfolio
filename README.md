@@ -78,13 +78,7 @@ pnpm-workspace.yaml      Configuración de pnpm (allowBuilds)
 
 La sección `allowBuilds` debe contener valores booleanos (`true`/`false`), no placeholders. Un valor como `set this to true or false` hace fallar `pnpm install` en Vercel con `[BUILD_UTILS_SPAWN_1]`.
 
-Para evitar diferencias entre local y Vercel, puedes fijar la versión de pnpm en `package.json`:
-
-```json
-{
-  "packageManager": "pnpm@<versión>"
-}
-```
+La versión de pnpm está fijada en `package.json` mediante `"packageManager": "pnpm@12.3.4"`, para que Vercel no use pnpm 9 (que falla con `packages field missing or empty` al leer este workspace).
 
 ## Licencia
 
