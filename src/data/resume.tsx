@@ -137,7 +137,7 @@ export const CONTENT: Record<Locale, LocalizedContent> = {
     hero:
       "Desarrollador de Software Full-Stack enfocado en la optimización de procesos digitales y la automatización. Diseño APIs, microservicios y bases de datos SQL/NoSQL, y construyo interfaces modernas con Vue.js, React y Next.js.",
     summary:
-      "Desarrollador de Software especializado en la optimización de procesos digitales y automatización, con experiencia en el diseño de APIs, microservicios y bases de datos SQL y NoSQL, y en el desarrollo de interfaces modernas con Vue.js y React.js. Lideré el desarrollo y la arquitectura de una plataforma web crítica para el Ministerio de Salud de Bolivia, actualmente operativa y de uso obligatorio en más de 7,000 establecimientos de salud a nivel nacional. Me interesa colaborar con empresas que apuesten por la innovación y la mejora continua en tecnología.\n\nEstudié Ingeniería Informática en la [Universidad Autónoma Juan Misael Saracho](/#education) en Tarija y actualmente curso un Diplomado en Desarrollo de Software Avanzado.",
+      "Desarrollador de Software especializado en la optimización de procesos digitales y automatización, con experiencia en el diseño de APIs, microservicios y bases de datos SQL y NoSQL, y en el desarrollo de interfaces modernas con Vue.js y React.js. Lideré el desarrollo y la arquitectura de una plataforma web crítica para el Ministerio de Salud de Bolivia, actualmente operativa y de uso obligatorio en más de 7,000 establecimientos de salud a nivel nacional. Me interesa colaborar con empresas que apuesten por la innovación y la mejora continua en tecnología.",
     work: [
       {
         company: "Organizacion Panamericana de la Salud (OPS)",
