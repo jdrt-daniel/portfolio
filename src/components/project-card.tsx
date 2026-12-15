@@ -7,6 +7,8 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 
 function getInitials(value: string) {
   return value
@@ -27,7 +29,15 @@ function ProjectPlaceholder({ title }: { title: string }) {
   );
 }
 
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
+function ProjectImage({
+  src,
+  alt,
+  onOpen,
+}: {
+  src: string;
+  alt: string;
+  onOpen: () => void;
+}) {
   const [imageError, setImageError] = useState(false);
 
   if (!src || imageError) {
@@ -35,12 +45,19 @@ function ProjectImage({ src, alt }: { src: string; alt: string }) {
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="w-full h-48 object-cover"
-      onError={() => setImageError(true)}
-    />
+    <button
+      type="button"
+      onClick={onOpen}
+      aria-label={`Zoom ${alt}`}
+      className="block w-full cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+    >
+      <img
+        src={src}
+        alt={alt}
+        className="w-full h-48 object-cover transition-transform duration-200 hover:scale-[1.03]"
+        onError={() => setImageError(true)}
+      />
+    </button>
   );
 }
 
@@ -73,6 +90,7 @@ export function ProjectCard({
   links,
   className,
 }: Props) {
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const hasHref = Boolean(href) && href !== "#";
   const media = video ? (
     <video
@@ -84,12 +102,17 @@ export function ProjectCard({
       className="w-full h-48 object-cover"
     />
   ) : image ? (
-    <ProjectImage src={image} alt={title} />
+    <ProjectImage
+      src={image}
+      alt={title}
+      onOpen={() => setLightboxOpen(true)}
+    />
   ) : (
     <ProjectPlaceholder title={title} />
   );
 
   return (
+    <>
     <div
       className={cn(
         "flex flex-col h-full border border-border rounded-xl overflow-hidden transition-all duration-200",
@@ -98,7 +121,7 @@ export function ProjectCard({
       )}
     >
       <div className="relative shrink-0">
-        {hasHref ? (
+        {hasHref && !image ? (
           <Link
             href={href!}
             target="_blank"
@@ -168,5 +191,13 @@ export function ProjectCard({
         )}
       </div>
     </div>
+    {image && (
+      <Lightbox
+        open={lightboxOpen}
+        close={() => setLightboxOpen(false)}
+        slides={[{ src: image, alt: title }]}
+      />
+    )}
+    </>
   );
 }
